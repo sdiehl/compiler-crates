@@ -2,7 +2,10 @@ use melior::dialect::{arith, func, DialectRegistry};
 use melior::ir::attribute::{IntegerAttribute, StringAttribute, TypeAttribute};
 use melior::ir::operation::OperationLike;
 use melior::ir::r#type::{FunctionType, IntegerType};
-use melior::ir::*;
+use melior::ir::{
+    AttributeLike, Block, BlockLike, Location, Module, Region, RegionLike, Type, TypeLike,
+    ValueLike,
+};
 use melior::pass::{gpu, transform, PassManager};
 use melior::utility::{register_all_dialects, register_all_llvm_translations, register_all_passes};
 use melior::{Context, Error};
@@ -38,12 +41,11 @@ pub fn create_add_function(context: &Context) -> Result<Module<'_>, Error> {
 
             let sum = block
                 .append_operation(arith::addi(
-                    block.argument(0).unwrap().into(),
-                    block.argument(1).unwrap().into(),
+                    block.argument(0)?.into(),
+                    block.argument(1)?.into(),
                     location,
                 ))
-                .result(0)
-                .unwrap();
+                .result(0)?;
 
             block.append_operation(func::r#return(&[sum.into()], location));
 
@@ -73,12 +75,11 @@ pub fn create_multiply_function(context: &Context) -> Result<Module<'_>, Error> 
 
             let product = block
                 .append_operation(arith::muli(
-                    block.argument(0).unwrap().into(),
-                    block.argument(1).unwrap().into(),
+                    block.argument(0)?.into(),
+                    block.argument(1)?.into(),
                     location,
                 ))
-                .result(0)
-                .unwrap();
+                .result(0)?;
 
             block.append_operation(func::r#return(&[product.into()], location));
 
@@ -112,8 +113,7 @@ pub fn create_constant(context: &Context, value: i64) -> Result<Module<'_>, Erro
                     IntegerAttribute::new(i64_type, value).into(),
                     location,
                 ))
-                .result(0)
-                .unwrap();
+                .result(0)?;
 
             block.append_operation(func::r#return(&[constant.into()], location));
 
