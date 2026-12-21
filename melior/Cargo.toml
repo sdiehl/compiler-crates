@@ -5,3 +5,6 @@ edition = "2021"
 
 [dependencies]
 melior = "0.30"
+
+[lints]
+workspace = true

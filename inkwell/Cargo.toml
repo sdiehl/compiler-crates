@@ -5,3 +5,6 @@ edition = "2021"
 
 [dependencies]
 inkwell = { version = "0.11", features = ["llvm22-1"] }
+
+[lints.rust]
+unsafe_code = "allow"
