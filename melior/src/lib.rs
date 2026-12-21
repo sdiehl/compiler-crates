@@ -34,7 +34,7 @@ pub fn create_add_function(context: &Context) -> Result<Module<'_>, Error> {
             FunctionType::new(context, &[index_type, index_type], &[index_type]).into(),
         ),
         {
-            let block = Block::new(&[(index_type, location), (index_type, location)]);
+            let block = Block::new(&[index_type, index_type], &[location, location])?;
 
             let sum = block
                 .append_operation(arith::addi(
@@ -69,7 +69,7 @@ pub fn create_multiply_function(context: &Context) -> Result<Module<'_>, Error> 
         StringAttribute::new(context, "multiply"),
         TypeAttribute::new(FunctionType::new(context, &[i32_type, i32_type], &[i32_type]).into()),
         {
-            let block = Block::new(&[(i32_type, location), (i32_type, location)]);
+            let block = Block::new(&[i32_type, i32_type], &[location, location])?;
 
             let product = block
                 .append_operation(arith::muli(
@@ -104,7 +104,7 @@ pub fn create_constant(context: &Context, value: i64) -> Result<Module<'_>, Erro
         StringAttribute::new(context, "get_constant"),
         TypeAttribute::new(FunctionType::new(context, &[], &[i64_type]).into()),
         {
-            let block = Block::new(&[]);
+            let block = Block::new(&[], &[])?;
 
             let constant = block
                 .append_operation(arith::constant(
