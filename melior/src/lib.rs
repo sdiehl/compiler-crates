@@ -2,10 +2,7 @@ use melior::dialect::{arith, func, DialectRegistry};
 use melior::ir::attribute::{IntegerAttribute, StringAttribute, TypeAttribute};
 use melior::ir::operation::OperationLike;
 use melior::ir::r#type::{FunctionType, IntegerType};
-use melior::ir::{
-    AttributeLike, Block, BlockLike, Location, Module, Region, RegionLike, Type, TypeLike,
-    ValueLike,
-};
+use melior::ir::{Block, BlockLike, Location, Module, Region, RegionLike, Type};
 use melior::pass::{gpu, transform, PassManager};
 use melior::utility::{register_all_dialects, register_all_llvm_translations, register_all_passes};
 use melior::{Context, Error};
