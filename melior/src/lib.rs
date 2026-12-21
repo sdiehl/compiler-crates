@@ -315,6 +315,8 @@ impl<'c> PassPipeline<'c> {
 
 #[cfg(test)]
 mod tests {
+    use melior::ir::attribute::AttributeLike;
+
     use super::*;
 
     #[test]
