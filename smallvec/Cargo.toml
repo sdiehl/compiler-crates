@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-smallvec = "1.13"
+smallvec = "2.0"
 
 [lints]
 workspace = true
